@@ -16,4 +16,26 @@ class TestSprint1(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+class TestSprint2(unittest.TestCase):
+
+    def test_borrow_book(self):
+        lib = Library()
+        lib.add_book("B2", "Dune", "Herbert")
+        lib.borrow_book("B2")
+        self.assertEqual(lib.books["B2"]["status"], "Borrowed")
+
+    def test_borrow_unavailable_book(self):
+        lib = Library()
+        lib.add_book("B2", "Dune", "Herbert")
+        lib.borrow_book("B2")
+        with self.assertRaises(ValueError):
+            lib.borrow_book("B2")
+
+    def test_return_book(self):
+        lib = Library()
+        lib.add_book("B2", "Dune", "Herbert")
+        lib.borrow_book("B2")
+        lib.return_book("B2")
+        self.assertEqual(lib.books["B2"]["status"], "Available")
+
 
