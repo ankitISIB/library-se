@@ -17,4 +17,9 @@ class Library:
 
     def return_book(self, book_id):
         self.books[book_id]["status"] = "Available"
+    def generate_report(self):
+        lines = ["ID\tTITLE\tAUTHOR\tSTATUS"]
+        for bid, b in self.books.items():
+            lines.append(f"{bid}\t{b['title']}\t{b['author']}\t{b['status']}")
+        return "\n".join(lines)
 

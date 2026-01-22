@@ -38,4 +38,16 @@ class TestSprint2(unittest.TestCase):
         lib.return_book("B2")
         self.assertEqual(lib.books["B2"]["status"], "Available")
 
+class TestSprint3(unittest.TestCase):
+
+    def test_report_header(self):
+        lib = Library()
+        report = lib.generate_report()
+        self.assertIn("ID\tTITLE\tAUTHOR\tSTATUS", report)
+
+    def test_report_contains_book(self):
+        lib = Library()
+        lib.add_book("B3", "It", "King")
+        report = lib.generate_report()
+        self.assertIn("B3\tIt\tKing\tAvailable", report)
 
